@@ -9,7 +9,13 @@ import TutorDetail from "./pages/TutorDetail.jsx";
 import CreateRequest from "./pages/CreateRequest.jsx";
 import Manage from "./pages/Manage.jsx";
 import Account from "./pages/Account.jsx";
+import Booking from "./pages/Booking.jsx";
+import Pay from "./pages/Pay.jsx";
+import Schedule from "./pages/Schedule.jsx";
+import Payments from "./pages/Payments.jsx";
+import Notifications from "./pages/Notifications.jsx";
 import "./parent.css";
+import "./booking.css";
 
 function Protected() {
   const { user } = useAuth();
@@ -36,6 +42,11 @@ export default function ParentApp() {
               <Route index element={<Home />} />
               <Route path="subject/:subject" element={<TutorList />} />
               <Route path="tutor/:id" element={<TutorDetail />} />
+              <Route path="book/:id" element={<Booking />} />
+              <Route path="pay/:bid" element={<Pay />} />
+              <Route path="schedule" element={<Schedule />} />
+              <Route path="payments" element={<Payments />} />
+              <Route path="notifications" element={<Notifications />} />
               <Route path="create" element={<CreateRequest />} />
               <Route path="manage" element={<Manage />} />
               <Route path="account" element={<Account />} />

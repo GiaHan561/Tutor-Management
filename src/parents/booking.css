@@ -1,0 +1,39 @@
+/* ===== Đặt lịch / Thanh toán / Lịch học ===== */
+.pa-actions { flex-shrink: 0; display: flex; gap: 10px; padding: 12px 20px; background: #fff; border-top: 1px solid #e2e8f0; }
+.pa-actions .pa-btn { margin: 0; flex: 1; text-decoration: none; }
+.pa-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.pa-slot { padding: 10px; border: 1.5px solid #e2e8f0; border-radius: 10px; background: #fff; font-weight: 600; cursor: pointer; }
+.pa-slot.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+.pa-slot:disabled { background: #f1f5f9; color: #cbd5e1; text-decoration: line-through; cursor: not-allowed; }
+.pa-sum p { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0; color: #1e293b; }
+.pa-sum p span:first-child { color: #64748b; }
+.pa-sum .tot { font-weight: 800; color: #2563eb; }
+.pa-sum small { color: #94a3b8; }
+.pa-check { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0; font-size: 13px; color: #475569; }
+.pa-badge.ok { background: #dcfce7; color: #15803d; }
+.pa-badge.red { background: #fee2e2; color: #b91c1c; }
+.pa-badge.gray { background: #e2e8f0; color: #475569; }
+.pa-mini { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+.pa-mini button, .pa-mini .pa-btn { padding: 8px 12px; border: none; border-radius: 9px; background: #2563eb; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; width: auto; margin: 0; }
+.pa-mini button.g { background: #16a34a; } .pa-mini button.r { background: #dc2626; }
+.pa-mini button.o { background: #fff; color: #2563eb; border: 1.5px solid #2563eb; }
+.pa-mini button.d { background: #fef3c7; color: #b45309; }
+.pa-method { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; font-weight: 600; border: 1.5px solid transparent; }
+.pa-method.on { border-color: #2563eb; background: #eff6ff; }
+.pa-qr { margin: 4px 0 12px; padding: 18px; border: 2px dashed #93c5fd; border-radius: 14px; background: #fff; text-align: center; font-size: 28px; color: #1e3a8a; }
+.pa-qr small { font-size: 12px; color: #64748b; }
+.pa-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pa-stats .pa-card { margin: 0; } .pa-stats small { display: block; color: #64748b; } .pa-stats strong { color: #2563eb; }
+.pa-stars button { border: none; background: none; font-size: 26px; color: #cbd5e1; cursor: pointer; padding: 0 2px; }
+.pa-stars button.on { color: #f59e0b; }
+
+/* ===== Thông báo ===== */
+.pa-bell { position: relative; }
+.pa-dot { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 4px; display: grid; place-items: center; border-radius: 999px; background: #ef4444; color: #fff; font-size: 10px; font-weight: 800; }
+.pa-notif { display: flex; gap: 6px; align-items: flex-start; padding: 0; overflow: hidden; }
+.pa-notif.unread { background: #eff6ff; border-left: 4px solid #2563eb; }
+.pa-notif-main { flex: 1; padding: 14px 8px 14px 16px; border: none; background: none; text-align: left; cursor: pointer; color: inherit; }
+.pa-notif-main strong { display: block; font-size: 14px; }
+.pa-notif-main small { color: #94a3b8; font-size: 11px; }
+.pa-notif-x { border: none; background: none; padding: 12px 14px; color: #94a3b8; cursor: pointer; }
+.pa-dot-inline { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #ef4444; }

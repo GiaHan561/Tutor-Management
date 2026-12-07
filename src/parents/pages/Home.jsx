@@ -2,12 +2,16 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext.jsx";
 import { SUBJECTS, TUTORS, getClasses } from "../data.js";
+import { refresh } from "../bookings.js";
+import { unreadCount } from "../notifications.js";
 import ClassCard from "../components/ClassCard.jsx";
 
 export default function Home() {
   const { user } = useAuth();
   const nav = useNavigate();
   const [q, setQ] = useState("");
+  refresh(user.phone); // cập nhật nhắc lịch / tự xác nhận buổi học trước khi đếm thông báo
+  const unread = unreadCount(user.phone);
   const classes = getClasses(user.phone);
   const found = q.trim() ? TUTORS.filter((t) => `${t.name} ${t.subject} ${t.school} ${t.area}`.toLowerCase().includes(q.toLowerCase())) : [];
 
@@ -19,7 +23,9 @@ export default function Home() {
             <small>Xin chào, {user.role}</small>
             <h2>{user.name}</h2>
           </div>
-          <button className="pa-bell" onClick={() => alert("Chưa có thông báo mới.")} aria-label="Thông báo">🔔</button>
+          <button className="pa-bell" onClick={() => nav("/parent/notifications")} aria-label="Thông báo">
+            🔔{unread > 0 && <span className="pa-dot">{unread > 9 ? "9+" : unread}</span>}
+          </button>
         </div>
         <input className="pa-search" placeholder="Tìm gia sư, môn học, trường, khu vực..." value={q} onChange={(e) => setQ(e.target.value)} />
       </header>

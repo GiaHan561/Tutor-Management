@@ -6,7 +6,11 @@ export default function Account() {
   const nav = useNavigate();
   const soon = () => alert("Chức năng sẽ được bổ sung ở bước sau.");
   const rows = [
-    ["Hồ sơ cá nhân", "👤"], ["Lịch học", "📅"], ["Thanh toán & Hóa đơn", "💳"], ["Đánh giá gia sư", "⭐"], ["Liên hệ hỗ trợ", "🎧"],
+    ["Thông báo", "🔔", () => nav("/parent/notifications")],
+    ["Lịch học & Đánh giá", "📅", () => nav("/parent/schedule")],
+    ["Thanh toán & Hóa đơn", "💳", () => nav("/parent/payments")],
+    ["Yêu cầu tìm gia sư", "📋", () => nav("/parent/manage")],
+    ["Liên hệ hỗ trợ", "🎧", soon],
   ];
 
   return (
@@ -17,8 +21,8 @@ export default function Account() {
         <small>{user.phone} • {user.role}</small>
       </header>
       <div className="pa-body">
-        {rows.map(([label, icon]) => (
-          <button key={label} className="pa-card pa-row" onClick={soon}><span>{icon}</span>{label}<em>›</em></button>
+        {rows.map(([label, icon, fn]) => (
+          <button key={label} className="pa-card pa-row" onClick={fn}><span>{icon}</span>{label}<em>›</em></button>
         ))}
         <button className="pa-btn danger" onClick={() => { logout(); nav("/parent/login"); }}>Đăng xuất</button>
       </div>
