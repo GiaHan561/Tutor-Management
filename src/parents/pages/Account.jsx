@@ -7,6 +7,7 @@ export default function Account() {
   const soon = () => alert("Chức năng sẽ được bổ sung ở bước sau.");
   const rows = [
     ["Thông báo", "🔔", () => nav("/parent/notifications")],
+    ["Báo cáo học tập", "📝", () => nav("/parent/reports")],
     ["Lịch học & Đánh giá", "📅", () => nav("/parent/schedule")],
     ["Thanh toán & Hóa đơn", "💳", () => nav("/parent/payments")],
     ["Yêu cầu tìm gia sư", "📋", () => nav("/parent/manage")],

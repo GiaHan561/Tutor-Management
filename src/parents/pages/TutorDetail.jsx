@@ -17,7 +17,7 @@ export default function TutorDetail() {
     </div>
   );
   const rv = getReviews(t.id);
-  const avg = (rv.reduce((a, r) => a + r.stars, 0) / rv.length).toFixed(1);
+  const avg = rv.length ? (rv.reduce((a, r) => a + r.stars, 0) / rv.length).toFixed(1) : "Mới";
   const rows = [["Giới tính", t.gender], ["Môn dạy", t.subject], ["Hình thức dạy", t.modes], ["Chức vụ", t.role], ["Đơn vị", t.school]];
 
   return (

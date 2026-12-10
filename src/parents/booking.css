@@ -1,3 +1,4 @@
+
 /* ===== Đặt lịch / Thanh toán / Lịch học ===== */
 .pa-actions { flex-shrink: 0; display: flex; gap: 10px; padding: 12px 20px; background: #fff; border-top: 1px solid #e2e8f0; }
 .pa-actions .pa-btn { margin: 0; flex: 1; text-decoration: none; }

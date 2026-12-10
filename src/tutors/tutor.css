@@ -1,0 +1,11 @@
+/* Bổ sung riêng cho luồng Gia sư (dùng chung các lớp pa- của luồng Phụ huynh) */
+.tu-avail { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 12px; }
+.tu-avail th { color: #64748b; font-weight: 700; }
+.tu-avail td { text-align: center; }
+.tu-avail button { width: 100%; padding: 8px 0; border: 1.5px solid #e2e8f0; border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; }
+.tu-avail button.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+.tu-block { position: relative; padding-top: 6px; }
+.tu-del { position: absolute; right: 10px; top: 10px; border: none; background: none; cursor: pointer; font-size: 16px; }
+.tu-banner { margin-bottom: 14px; padding: 14px; border-radius: 14px; background: #fef3c7; color: #b45309; font-size: 13px; line-height: 1.6; }
+.tu-banner.ok { background: #dcfce7; color: #15803d; }
+.tu-note { margin: 6px 0 0; font-size: 12px; color: #94a3b8; }

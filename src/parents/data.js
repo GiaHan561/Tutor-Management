@@ -43,3 +43,6 @@ export const addStudent = (phone, name) => {
   const list = getStudents(phone);
   if (!list.includes(name)) write(`gs_students_${phone}`, [...list, name]);
 };
+
+// Gia sư đăng ký & được duyệt từ luồng Gia sư
+read("gs_tutors_pub", []).forEach((t) => TUTORS.push(t));

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../AuthContext.jsx";
 import { getClasses, TUTORS } from "../data.js";
-import { patchClass, money } from "../bookings.js";
+import { patchClass, money, notifyTutor } from "../bookings.js";
 import { notify } from "../notifications.js";
 import ClassCard from "../components/ClassCard.jsx";
 
@@ -24,6 +24,7 @@ export default function Manage() {
   });
   const decide = (c, tid, ok) => patchClass(p, c.id, (x) => {
     x.applicants = x.applicants.map((a) => (a.tutorId === tid ? { ...a, status: ok ? "Đã chấp nhận" : "Từ chối" } : a));
+    notifyTutor(tid, ok ? "Phụ huynh đã chấp nhận bạn" : "Đơn ứng tuyển bị từ chối", `Lớp ${x.id} - ${x.subject} ${x.grade}`, "/tutor/manage");
     if (ok) { x.status = "Đã đóng"; x.tutorId = tid; notify(p, "Đã chọn gia sư", `Bạn đã chấp nhận gia sư ID ${tid} cho lớp ${x.id}. Hãy đặt lịch học ngay.`, `/parent/book/${tid}`); }
   });
   const edit = (c) => { const v = prompt("Cập nhật yêu cầu chi tiết", c.detail || ""); if (v !== null) { patchClass(p, c.id, (x) => { x.detail = v; }); re(); } };

@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
 import "./App.css";
 import ParentApp from "./parents/ParentApp.jsx";
+import TutorApp from "./tutors/TutorApp.jsx";
 
 const roles = [
   {
@@ -140,17 +141,8 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        {/* Luồng Phụ huynh / Học sinh: toàn bộ route con nằm trong ParentApp */}
         <Route path="/parent/*" element={<ParentApp />} />
-        <Route
-          path="/tutor"
-          element={
-            <RolePage
-              title="Khu vực Gia sư"
-              description="Quản lý hồ sơ và hoạt động giảng dạy của bạn."
-            />
-          }
-        />
+        <Route path="/tutor/*" element={<TutorApp />} />
         <Route
           path="/admin"
           element={

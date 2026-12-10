@@ -14,6 +14,7 @@ import Pay from "./pages/Pay.jsx";
 import Schedule from "./pages/Schedule.jsx";
 import Payments from "./pages/Payments.jsx";
 import Notifications from "./pages/Notifications.jsx";
+import Reports from "./pages/Reports.jsx";
 import "./parent.css";
 import "./booking.css";
 
@@ -47,6 +48,7 @@ export default function ParentApp() {
               <Route path="schedule" element={<Schedule />} />
               <Route path="payments" element={<Payments />} />
               <Route path="notifications" element={<Notifications />} />
+              <Route path="reports" element={<Reports />} />
               <Route path="create" element={<CreateRequest />} />
               <Route path="manage" element={<Manage />} />
               <Route path="account" element={<Account />} />
