@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-do
 import "./App.css";
 import ParentApp from "./parents/ParentApp.jsx";
 import TutorApp from "./tutors/TutorApp.jsx";
+import AdminApp from "./admin/AdminApp.jsx";
 
 const roles = [
   {
@@ -143,15 +144,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/parent/*" element={<ParentApp />} />
         <Route path="/tutor/*" element={<TutorApp />} />
-        <Route
-          path="/admin"
-          element={
-            <RolePage
-              title="Khu vực Quản trị viên"
-              description="Khu vực quản lý và giám sát hệ thống."
-            />
-          }
-        />
+        <Route path="/admin/*" element={<AdminApp />} />
       </Routes>
     </BrowserRouter>
   );

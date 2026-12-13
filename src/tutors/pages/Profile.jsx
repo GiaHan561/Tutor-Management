@@ -2,14 +2,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTutor } from "../TutorAuth.jsx";
 import { SUBJECTS, GRADES } from "../../parents/data.js";
-import { getProfile, saveProfile, missingProfile, adminReview, tBadge, FEE_MIN, FEE_MAX } from "../tutorStore.js";
+import { getProfile, saveProfile, missingProfile, adminReview, tBadge } from "../tutorStore.js";
+import { getCatalog } from "../../parents/catalog.js";
 
 const TABS = ["Cá nhân", "Chuyên môn", "Khác"];
-const AREAS = ["TP HCM", "Hà Nội", "Đà Nẵng", "Khánh Hòa", "Cần Thơ", "Hải Phòng", "Khác"];
 
 export default function Profile() {
   const { user } = useTutor();
   const nav = useNavigate();
+  const { areas: AREAS, levels, feeMin: FEE_MIN, feeMax: FEE_MAX } = getCatalog();
   const [p, setP] = useState(() => getProfile(user));
   const [tab, setTab] = useState(TABS[0]);
   const [msg, setMsg] = useState(null);
@@ -66,7 +67,7 @@ export default function Profile() {
         {tab === "Chuyên môn" && <>
           <div className="pa-two">
             <label className="pa-field">Vai trò
-              <select value={p.role} onChange={set("role")}><option>Sinh viên</option><option>Giáo viên</option><option>Chuyên gia</option></select></label>
+              <select value={p.role} onChange={set("role")}>{levels.map((l) => <option key={l}>{l}</option>)}</select></label>
             <label className="pa-field">Kinh nghiệm (năm)<input type="number" min="0" value={p.years} onChange={set("years")} /></label>
           </div>
           <label className="pa-field">Trường / Đơn vị (*)<input value={p.school} onChange={set("school")} placeholder="VD: Học viện PTIT" /></label>

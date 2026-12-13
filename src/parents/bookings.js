@@ -1,12 +1,13 @@
 // Logic đặt lịch / thanh toán theo buổi (giả lập bằng localStorage). Khi có backend: thay từng hàm bằng gọi API.
 import { store, REVIEWS } from "./data.js";
+import "./catalog.js"; // áp dụng danh mục QTV cấu hình
 import { notify } from "./notifications.js";
 
 export const SLOTS = ["08:00", "10:00", "14:00", "16:00", "19:00"];
 export const HOLD_MIN = 15;            // giữ chỗ 15 phút chờ thanh toán
 export const DEPOSIT = 0.3;            // cọc 30% khóa dài hạn
 export const TRIAL_DISCOUNT = 0.7;     // học thử: 1 buổi, thu 70% học phí, thanh toán toàn bộ
-export const FEE = 0.15;               // phí dịch vụ nền tảng
+export const getFee = () => store.read("gs_config", {}).fee ?? 0.15; // phí dịch vụ nền tảng (QTV cấu hình)
 export const CONFIRM_MS = 24 * 3600 * 1000; // cửa sổ xác nhận/khiếu nại 24h
 
 const rd = (k) => store.read(k, []);
@@ -84,7 +85,7 @@ export function payBooking(id, method) {
 const upd = (id, fn) => { const all = rd("gs_sessions"); const s = all.find((x) => x.id === id); if (s) { fn(s); wr("gs_sessions", all); } };
 
 function release(s) { // trừ phí dịch vụ, chuyển phần còn lại cho gia sư; thu nốt phần chưa trả của buổi
-  s.status = "Đã hoàn thành"; s.fee = +(s.amount * FEE).toFixed(2); s.net = +(s.amount - s.fee).toFixed(2);
+  s.status = "Đã hoàn thành"; s.fee = +(s.amount * getFee()).toFixed(2); s.net = +(s.amount - s.fee).toFixed(2);
   notifyTutor(s.tutorId, "Doanh thu đã giải ngân", `Buổi ${s.idx}/${s.total}: +${money(s.net)} vào ví của bạn.`, "/tutor/income");
   notify(s.phone, "Buổi học đã hoàn thành", `Buổi ${s.idx}/${s.total} với ${s.tutorName} đã được ghi nhận. Hãy đánh giá gia sư nhé!`, "/parent/schedule");
   const due = s.amount - s.held;

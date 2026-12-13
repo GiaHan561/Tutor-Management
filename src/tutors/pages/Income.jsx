@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTutor } from "../TutorAuth.jsx";
 import { income, requestWithdraw, adminWithdraw, parentName, tBadge } from "../tutorStore.js";
-import { refresh, money, fmtDate } from "../../parents/bookings.js";
+import { getFee, refresh, money, fmtDate } from "../../parents/bookings.js";
 
 export default function Income() {
   const { user } = useTutor();
@@ -40,7 +40,7 @@ export default function Income() {
 
         {tab === "Doanh thu" ? (
           <>
-            <p className="tu-note" style={{ marginBottom: 10 }}>Thực nhận = học phí buổi trừ 15% phí dịch vụ, được ghi có sau khi buổi học hoàn thành.</p>
+            <p className="tu-note" style={{ marginBottom: 10 }}>Thực nhận = học phí buổi trừ {Math.round(getFee() * 100)}% phí dịch vụ, được ghi có sau khi buổi học hoàn thành.</p>
             {rows.length === 0 && <p className="pa-empty">Chưa có doanh thu.</p>}
             {rows.map((s) => (
               <div className="pa-card" key={s.id}>

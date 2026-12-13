@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTutor } from "../TutorAuth.jsx";
 import { parentName, tBadge } from "../tutorStore.js";
-import { getTutorSessions, refresh, markDone, tutorStart, tutorCancelSession, tutorRescheduleSession, SLOTS, todayISO, addDays, money, fmtDate, NOTICE_H } from "../../parents/bookings.js";
+import { getFee, getTutorSessions, refresh, markDone, tutorStart, tutorCancelSession, tutorRescheduleSession, SLOTS, todayISO, addDays, money, fmtDate, NOTICE_H } from "../../parents/bookings.js";
 
 const TABS = ["Lịch dạy", "Chờ xác nhận", "Lịch sử"];
 const RANGES = [["all", "Tất cả"], ["day", "Hôm nay"], ["week", "7 ngày"], ["month", "30 ngày"]];
@@ -54,7 +54,7 @@ export default function Schedule() {
           <div className="pa-card" key={s.id}>
             <div className="pa-class-top"><strong>{s.subject} • {parentName(s.phone)}</strong><span className={"pa-badge " + tBadge(s.status)}>{s.status}</span></div>
             <p>Buổi {s.idx}/{s.total} • {fmtDate(s.date)} • {s.slot}</p>
-            <p>Thực nhận dự kiến: {money(s.net ?? s.amount * 0.85)}{s.startedAt && !s.doneAt ? " • Đang dạy" : ""}</p>
+            <p>Thực nhận dự kiến: {money(s.net ?? s.amount * (1 - getFee()))}{s.startedAt && !s.doneAt ? " • Đang dạy" : ""}</p>
             {s.startedAt && s.doneAt && <p>Thời gian thực tế: {Math.max(1, Math.round((s.doneAt - s.startedAt) / 60000))} phút</p>}
             {s.status === "Khiếu nại" && <p>Phụ huynh khiếu nại: {s.reason}</p>}
             {s.cancelReason && <p>Đã hủy bởi {s.cancelledBy}: {s.cancelReason}</p>}

@@ -1,7 +1,8 @@
 // Dữ liệu & nghiệp vụ luồng Gia sư (giả lập bằng localStorage). Khi có backend: thay từng hàm bằng gọi API.
 import { store, TUTORS } from "../parents/data.js";
 import { notify } from "../parents/notifications.js";
-import { FEE, SLOTS, patchClass, getTutorSessions, tutorCancelSession, badgeCls, fmtDate } from "../parents/bookings.js";
+import { getCatalog } from "../parents/catalog.js";
+import { getFee, SLOTS, patchClass, getTutorSessions, tutorCancelSession, badgeCls, fmtDate } from "../parents/bookings.js";
 
 const rd = (k, d = []) => store.read(k, d);
 const wr = store.write;
@@ -10,7 +11,7 @@ const sum = (a, f) => a.reduce((x, s) => x + f(s), 0);
 export const tn = (phone, title, text, link = "/tutor") => notify("t_" + phone, title, text, link); // thông báo cho gia sư
 export const parentName = (phone) => rd("gs_users").find((u) => u.phone === phone)?.name || phone;
 export const tBadge = (s) => badgeCls(s) || (["Thành công", "Đã chấp nhận"].includes(s) ? "ok" : s === "Thất bại" ? "red" : ["Đã rút", "Đã đóng"].includes(s) ? "gray" : "");
-export const FEE_MIN = 50, FEE_MAX = 1000, MAX_APPLY = 5;
+export const MAX_APPLY = 5;
 
 /* ---------- Tài khoản ---------- */
 export const accounts = () => rd("gs_tutors_acc");
@@ -20,11 +21,12 @@ export function registerTutor({ name, email, phone, password }) {
   if (a.some((x) => x.phone === phone)) return "Số điện thoại này đã được đăng ký.";
   const id = (+localStorage.getItem("gs_tutor_seq") || 2000) + 1; // id gia sư mới >= 2001
   localStorage.setItem("gs_tutor_seq", id);
-  wr("gs_tutors_acc", [...a, { id, name, email, phone, password }]);
+  wr("gs_tutors_acc", [...a, { id, name, email, phone, password, at: Date.now() }]);
   return null;
 }
 export function loginTutor(email, password) {
   const u = accounts().find((x) => x.email.toLowerCase() === email.toLowerCase() && x.password === password);
+  if (u && rd("gs_locked").includes("t:" + u.id)) return { error: "Tài khoản đã bị khóa. Vui lòng liên hệ hỗ trợ." };
   return u ? { user: { id: u.id, name: u.name, email: u.email, phone: u.phone } } : { error: "Email hoặc mật khẩu không đúng." };
 }
 
@@ -36,6 +38,7 @@ export const getProfile = (u) => ({ ...empty(u), ...rd(`gs_tprofile_${u.id}`, {}
 export function saveProfile(u, p) { wr(`gs_tprofile_${u.id}`, p); if (p.status === "Đã duyệt") publish(u, p); }
 export function missingProfile(p) {
   const m = [];
+  const { feeMin: FEE_MIN, feeMax: FEE_MAX } = getCatalog();
   if (!p.name.trim()) m.push("họ tên");
   if (!/^\d{10}$/.test(p.phone)) m.push("số điện thoại (10 số)");
   if (!p.dob || !p.address || !p.hometown) m.push("ngày sinh/địa chỉ/quê quán");
@@ -77,6 +80,7 @@ export function myStatus(c, u) { // trạng thái của lớp đối với gia s
 }
 export const hasBooking = (c, u) => rd("gs_bookings").some((b) => b.phone === c.phone && b.tutorId === u.id && ["Đã xác nhận", "Chờ thanh toán"].includes(b.status));
 export function applyClass(u, p, c, fee, intro) {
+  const { feeMin: FEE_MIN, feeMax: FEE_MAX } = getCatalog();
   if (p.status !== "Đã duyệt") return "Hồ sơ cần được Quản trị viên duyệt trước khi ứng tuyển.";
   if (!(+fee >= FEE_MIN && +fee <= FEE_MAX)) return `Học phí đề xuất phải từ ${FEE_MIN} đến ${FEE_MAX} nghìn đồng.`;
   const cur = allClasses().find((x) => x.id === c.id);
@@ -97,7 +101,7 @@ export function replyInvite(u, c, ok) {
 export const withdrawals = (tid) => rd("gs_withdrawals").filter((w) => w.tutorId === tid);
 export function income(u) {
   const ss = getTutorSessions(u.id);
-  const net = (s) => s.net ?? +(s.amount * (1 - FEE)).toFixed(2);
+  const net = (s) => s.net ?? +(s.amount * (1 - getFee())).toFixed(2);
   const done = ss.filter((s) => s.status === "Đã hoàn thành");
   const pend = ss.filter((s) => ["Sắp diễn ra", "Chờ xác nhận", "Khiếu nại"].includes(s.status));
   const ws = withdrawals(u.id);
